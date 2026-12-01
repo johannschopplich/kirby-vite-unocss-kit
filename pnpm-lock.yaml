@@ -203,13 +203,7 @@ importers:
       '@unocss/eslint-plugin':
         specifier: ^66.13.0
         version: 66.13.0(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3)
-      '@unocss/preset-mini':
-        specifier: ^66.13.0
-        version: 66.13.0
       '@unocss/preset-wind4':
-        specifier: ^66.13.0
-        version: 66.13.0
-      '@unocss/reset':
         specifier: ^66.13.0
         version: 66.13.0
       eslint:
@@ -1064,9 +1058,6 @@ packages:
 
   '@unocss/preset-wind@66.13.0':
     resolution: {integrity: sha512-3hqbOf1uzlpbod95oa6hMioAkd6NKxAm0U9EllefuzuEaXfKrMCbRBsIHUdmGghhz79QsQfLeBUT1HcR2gyX7A==}
-
-  '@unocss/reset@66.13.0':
-    resolution: {integrity: sha512-pLO7YxYPoKNRAyfeWK0szaow/8V7uCoKjARiUZ6vKKPdTFYXAI182PD6rarLozS13KQjjtjYfBmKNkbs843GHg==}
 
   '@unocss/rollup@66.13.0':
     resolution: {integrity: sha512-aBWYlNNkoFxwVgnOYgMaISF7QUIJjCIFqvoYsZZEoJn9f5z6JVwYVmmpZoq/AJu5jXPY5jz0ei2E4GNauT70Wg==}
@@ -3173,8 +3164,6 @@ snapshots:
     dependencies:
       '@unocss/core': 66.13.0
       '@unocss/preset-wind3': 66.13.0
-
-  '@unocss/reset@66.13.0': {}
 
   '@unocss/rollup@66.13.0(rolldown@1.3.4)':
     dependencies:
