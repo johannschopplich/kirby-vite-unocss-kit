@@ -40,6 +40,15 @@ return [
     'johannschopplich.helpers' => [
         'meta' => [
             'defaults' => require __DIR__ . '/meta.php'
+        ],
+        'robots' => [
+            'enabled' => true
+        ],
+        'sitemap' => [
+            'enabled' => true,
+            'exclude' => [
+                'pages' => ['error']
+            ]
         ]
     ]
 
