@@ -13,7 +13,7 @@ tabs:
         fields:
           pages:
             type: pagelist
-            headline:
+            label:
               de: Seiten
               en: Pages
             status: all
