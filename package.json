@@ -1,10 +1,12 @@
 {
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "rm -rf public/dist && dekit up && dekit attach",
-    "dev:unocss": "unocss --watch",
-    "dev:vite": "vite",
     "build": "unocss && vite build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

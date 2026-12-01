@@ -1,7 +1,7 @@
 tasks:
   unocss:
-    cmd: [npm, run, dev:unocss]
+    cmd: [pnpm, unocss, --watch]
     autostart: true
   vite:
-    cmd: [npm, run, dev:vite]
+    cmd: [pnpm, vite]
     autostart: true

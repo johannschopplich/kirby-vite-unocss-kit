@@ -486,7 +486,7 @@ For the story behind this project, see the blog post [Reimagine Atomic CSS](http
 
 ## How It Works
 
-When running `npm run dev`:
+When running `pnpm run dev`:
 
 1. The [`dev:unocss`](./package.json) script runs [@unocss/cli](https://github.com/unocss/unocss/tree/main/packages/cli) in watch mode. It scans the glob defined in [`uno.config.ts`](./uno.config.ts) – `site/{snippets,templates}/**/*` by default – collects every utility class, and writes the result to `src/styles/uno.css`. Any change to a matched PHP file triggers a regeneration.
 
@@ -507,7 +507,7 @@ cp .env.development.example .env
 2. Install Node dependencies:
 
 ```bash
-npm install
+pnpm install
 ```
 
 3. Install Composer dependencies:
@@ -533,7 +533,7 @@ shortcuts: [
 1. Start the dev server:
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 2. Run the built-in PHP server, or a dev server like [Laravel Valet](https://laravel.com/docs/10.x/valet):
@@ -547,7 +547,7 @@ composer start
 Build the frontend assets for production:
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 If you have caching enabled, make sure to wipe the cache after each build:
