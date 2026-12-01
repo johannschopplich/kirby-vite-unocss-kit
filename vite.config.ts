@@ -16,6 +16,7 @@ export default defineConfig(({ mode }) => {
 
     build: {
       outDir: path.resolve(currentDir, 'public/dist'),
+      copyPublicDir: false,
       emptyOutDir: true,
       manifest: true,
       rollupOptions: {
@@ -33,12 +34,14 @@ export default defineConfig(({ mode }) => {
 
     server: {
       cors: true,
+      port: 5173,
+      strictPort: true,
     },
   }
 })
 
 /**
- * Prevent FOUC in development mode before Vite injects the CSS into the page
+ * Prevents FOUC before Vite injects the CSS into the page.
  */
 function exportDevStyles(): PostCSSPlugin {
   return {
