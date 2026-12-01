@@ -10,8 +10,9 @@ $ratio   = $block->ratio();
 $style   = $ratio->isEmpty() ? null : 'aspect-ratio: ' . $ratio . '; object-fit: ' . ($block->crop()->isTrue() ? 'cover' : 'contain');
 $img     = null;
 
-if ($block->location() === 'web') {
-  $img = Html::img($block->src(), ['alt' => $alt, 'style' => $style]);
+if ($block->location()->value() === 'web') {
+  if ($block->src()->isEmpty()) return;
+  $img = Html::img($block->src(), ['loading' => 'lazy', 'alt' => $alt, 'style' => $style]);
 } elseif ($image = $block->image()->toFile()) {
   if ($alt->isEmpty()) $alt = $image->alt();
   if ($caption->isEmpty()) $caption = $image->caption();
