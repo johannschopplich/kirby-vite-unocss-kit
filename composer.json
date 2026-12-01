@@ -1,7 +1,7 @@
 {
   "require": {
-    "getkirby/cms": "^6.0.0",
-    "johannschopplich/kirby-helpers": "^7.2.0"
+    "getkirby/cms": "^6",
+    "johannschopplich/kirby-helpers": "^7"
   },
   "scripts": {
     "start": [
