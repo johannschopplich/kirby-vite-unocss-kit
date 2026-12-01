@@ -1,16 +1,14 @@
 # Templates
 
-Modules in this directory with the following syntax will be chunked and loaded on-demand for corresponding Kirby templates.
+Every `.ts` file in this directory becomes its own chunk, loaded only on pages whose intended template has the same name: `home.ts` runs on pages with the `home` template. Export the code to run as the default function:
 
 ```ts
-export default () => {
+export default async function () {
   // Do something
 }
 ```
 
-## How?
-
-We simply add the current template name to the body tag and then lazily import the asset chunk which name equals the template name.
+The layout snippet writes the template name to the `body` tag, where `main.ts` reads it:
 
 ```php
 <body data-template="<?= $page->intendedTemplate()->name() ?>">
