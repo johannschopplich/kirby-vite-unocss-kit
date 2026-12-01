@@ -6,7 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "rm -rf public/dist && dekit up && dekit attach",
+    "dev": "rm -rf public/dist && dekit",
     "build": "unocss && vite build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
