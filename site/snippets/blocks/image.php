@@ -19,8 +19,10 @@ if ($block->location() === 'web') {
     $image->url(),
     [
       'loading' => 'lazy',
-      'data-srcset' => $image->srcset(),
-      'data-sizes' => 'auto',
+      'srcset' => $image->srcset(),
+      // `auto` lets lazy images pick their rendered width. The fallback follows
+      // the layout's and `.box`'s padding and caps at the `.prose` width.
+      'sizes' => 'auto, min(42rem, 100vw - 4rem)',
       'width' => $image->width(),
       'height' => $image->height(),
       'alt' => $alt

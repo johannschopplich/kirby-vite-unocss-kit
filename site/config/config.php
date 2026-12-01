@@ -1,8 +1,10 @@
 <?php
 
+use Kirby\Cms\Page;
+
 return [
 
-    'debug' => env('KIRBY_MODE') === 'development' || env('KIRBY_DEBUG', false),
+    'debug' => env('KIRBY_DEBUG', false),
 
     'panel' => [
         'install' => env('KIRBY_PANEL_INSTALL', false),
@@ -20,13 +22,13 @@ return [
     'cache' => [
         'pages' => [
             'active' => env('KIRBY_CACHE', false),
-            'ignore' => fn (\Kirby\Cms\Page $page) => $page->kirby()->user() !== null
+            'ignore' => fn (Page $page) => $page->kirby()->user() !== null
         ]
     ],
 
     'thumbs' => [
         'format' => 'webp',
-        'quality' => '80',
+        'quality' => 80,
         'presets' => [
             'default' => ['format' => 'webp', 'quality' => 80],
         ],
@@ -38,6 +40,15 @@ return [
     'johannschopplich.helpers' => [
         'meta' => [
             'defaults' => require __DIR__ . '/meta.php'
+        ],
+        'robots' => [
+            'enabled' => true
+        ],
+        'sitemap' => [
+            'enabled' => true,
+            'exclude' => [
+                'pages' => ['error']
+            ]
         ]
     ]
 

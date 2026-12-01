@@ -10,15 +10,15 @@ tabs:
     icon: dashboard
     columns:
       - width: 1/1
-        sections:
+        fields:
           pages:
-            type: pages
-            headline:
+            type: pagelist
+            label:
               de: Seiten
               en: Pages
             status: all
             create: default
-            info: "/{{ page.slug }}"
+            info: '/{{ page.slug }}'
             image: page.thumbnail.toFile
 
   settings:
@@ -28,10 +28,9 @@ tabs:
     icon: settings
     columns:
       - width: 1/1
-        sections:
+        fields:
           meta:
-            extends: sections/meta
-            type: fields
+            extends: fields/meta
             fields:
               thumbnail:
                 query: kirby.site.files.template('image')

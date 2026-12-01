@@ -1,7 +1,3 @@
 {
-  "recommendations": [
-    "antfu.unocss",
-    "dbaeumer.vscode-eslint",
-    "esbenp.prettier-vscode"
-  ]
+  "recommendations": ["antfu.unocss", "dbaeumer.vscode-eslint", "oxc.oxc-vscode"]
 }

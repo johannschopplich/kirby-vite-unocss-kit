@@ -1,29 +1,34 @@
-import "./styles/main.css";
+import './styles/main.css'
 
-// Remove temporary stylesheet (to prevent FOUC) in development mode
+interface AppModule {
+  install?: () => void | Promise<void>
+}
+
+interface PageTemplate {
+  default?: () => void | Promise<void>
+}
+
+// Remove the temporary stylesheet that prevents FOUC.
 if (import.meta.env.DEV) {
   for (const el of document.querySelectorAll(`[id*="vite-dev"]`)) {
-    el.remove();
+    el.remove()
   }
 }
 
-// Auto-load modules
-for (const m of Object.values(
-  import.meta.glob<{ install?: () => void | Promise<void> }>("./modules/*.ts", {
+for (const mod of Object.values(
+  import.meta.glob<AppModule>('./modules/*.ts', {
     eager: true,
   }),
 )) {
-  m.install?.();
+  mod.install?.()
 }
 
-// Auto-load templates
 const templates = Object.fromEntries(
-  Object.entries(
-    import.meta.glob<{ default?: () => void | Promise<void> }>(
-      "./templates/*.ts",
-    ),
-  ).map(([key, value]) => [key.slice(12, -3), value]),
-);
+  Object.entries(import.meta.glob<PageTemplate>('./templates/*.ts')).map(([key, value]) => [
+    key.slice(12, -3),
+    value,
+  ]),
+)
 
-const { template = "default" } = document.body.dataset;
-templates[template]?.().then((m) => m.default?.());
+const { template = 'default' } = document.body.dataset
+templates[template]?.().then((mod) => mod.default?.())

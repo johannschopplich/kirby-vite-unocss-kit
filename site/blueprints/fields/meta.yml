@@ -1,4 +1,4 @@
-type: fields
+type: group
 fields:
   customTitle:
     label:
@@ -6,7 +6,7 @@ fields:
       en: Title (Override)
     type: text
     icon: title
-    placeholder: "{{ page.title }} – {{ site.title }}"
+    placeholder: '{{ page.title }} – {{ site.title }}'
     help:
       de: Der Seitentitel, so wie er in Suchmaschinen erscheinen soll. Bleibt das Feld leer, wird stattdessen der Seitentitel ausgegeben.
       en: The page title as it should appear in search engines. If left blank, the page title will be used.
@@ -23,7 +23,7 @@ fields:
     label:
       de: Vorschaubild
       en: Thumbnail
-    type: files
+    type: filepicker
     query: page.files.template('image')
     uploads:
       template: image

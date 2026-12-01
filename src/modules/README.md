@@ -1,9 +1,9 @@
 # Modules
 
-A custom user module system. Place a `.ts` file with the following template, it will be installed automatically.
+Every `.ts` file in this directory runs on every page. Export an `install` function from it:
 
 ```ts
-export const install = () => {
+export function install() {
   // Do something
-};
+}
 ```
