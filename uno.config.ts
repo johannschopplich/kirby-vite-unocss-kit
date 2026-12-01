@@ -1,7 +1,9 @@
 import type { Theme } from '@unocss/preset-wind4'
 import { defineConfig, presetIcons, presetTypography, presetWind4 } from 'unocss'
+import { breakpoints } from './src/breakpoints.ts'
 
 export default defineConfig<Theme>({
+  configDeps: ['./src/breakpoints.ts'],
   cli: {
     entry: {
       patterns: [
@@ -12,6 +14,11 @@ export default defineConfig<Theme>({
       ],
       outFile: 'src/styles/uno.css',
     },
+  },
+  theme: {
+    breakpoint: Object.fromEntries(
+      Object.entries(breakpoints).map(([name, width]) => [name, `${width}px`]),
+    ),
   },
   shortcuts: [{ box: 'max-w-7xl mx-auto bg-gray-100 rounded-md shadow-sm p-4' }],
   outputToCssLayers: true,
