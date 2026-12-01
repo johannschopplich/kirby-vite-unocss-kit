@@ -7,10 +7,11 @@ $alt     = $block->alt();
 $caption = $block->caption();
 $link    = $block->link();
 $ratio   = $block->ratio();
+$style   = $ratio->isEmpty() ? null : 'aspect-ratio: ' . $ratio . '; object-fit: ' . ($block->crop()->isTrue() ? 'cover' : 'contain');
 $img     = null;
 
 if ($block->location() === 'web') {
-  $img = Html::img($block->src(), ['alt' => $alt]);
+  $img = Html::img($block->src(), ['alt' => $alt, 'style' => $style]);
 } elseif ($image = $block->image()->toFile()) {
   if ($alt->isEmpty()) $alt = $image->alt();
   if ($caption->isEmpty()) $caption = $image->caption();
@@ -25,6 +26,7 @@ if ($block->location() === 'web') {
       'sizes' => 'auto, min(42rem, 100vw - 4rem)',
       'width' => $image->width(),
       'height' => $image->height(),
+      'style' => $style,
       'alt' => $alt
     ]
   );
@@ -33,7 +35,7 @@ if ($block->location() === 'web') {
 }
 
 ?>
-<figure<?= attr(['class' => $ratio], ' ') ?>>
+<figure>
   <?php if ($link->isNotEmpty()) : ?>
     <a href="<?= $link->toUrl() ?>">
       <?= $img ?>
@@ -47,4 +49,4 @@ if ($block->location() === 'web') {
       <?= $caption ?>
     </figcaption>
   <?php endif ?>
-  </figure>
+</figure>
