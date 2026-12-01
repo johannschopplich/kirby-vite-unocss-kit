@@ -5,5 +5,5 @@ A custom user module system. Place a `.ts` file with the following template, it 
 ```ts
 export const install = () => {
   // Do something
-};
+}
 ```

@@ -5,7 +5,7 @@ Modules in this directory with the following syntax will be chunked and loaded o
 ```ts
 export default () => {
   // Do something
-};
+}
 ```
 
 ## How?

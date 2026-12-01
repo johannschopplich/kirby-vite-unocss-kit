@@ -18,7 +18,7 @@ tabs:
               en: Pages
             status: all
             create: default
-            info: "/{{ page.slug }}"
+            info: '/{{ page.slug }}'
             image: page.thumbnail.toFile
 
   settings:
