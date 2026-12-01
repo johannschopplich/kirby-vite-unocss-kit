@@ -11,8 +11,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test:types": "tsc --noEmit",
-    "format": "prettier \"**/*.{css,html,json,md,ts,yml}\" --write",
-    "format:check": "prettier \"**/*.{css,html,json,md,ts,yml}\" --check"
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
@@ -25,9 +25,9 @@
     "@unocss/preset-wind4": "^66.13.0",
     "@unocss/reset": "^66.13.0",
     "eslint": "^10.15.0",
+    "oxfmt": "^0.81.0",
     "postcss": "^8.5.33",
     "postcss-nesting": "^14.0.3",
-    "prettier": "^3.10.1",
     "typescript": "^6.0.3",
     "unocss": "^66.13.0",
     "vite": "^8.4.0",
