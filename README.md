@@ -11,6 +11,8 @@ A [Kirby](https://getkirby.com) starter kit with [Vite](https://vite.dev) and [U
 - 🪄 Page reload on PHP snippet/template changes
 - 🤹‍♀️ [Pure CSS icons](https://unocss.dev/presets/icons) – use any icon as a single class
 - 📐 One set of breakpoints for UnoCSS variants and CSS custom media
+- 🖼️ [Responsive WebP images](./site/snippets/blocks/image.php) in image blocks
+- 🔒 Public folder setup – the web server only serves `public/`
 - 🔍 SEO-friendly defaults – [meta tags](https://kirby.tools/docs/helpers/meta-tags), `robots.txt`, and a [sitemap](https://kirby.tools/docs/helpers/sitemap)
 - 🦾 TypeScript, of course
 
@@ -18,13 +20,7 @@ A [Kirby](https://getkirby.com) starter kit with [Vite](https://vite.dev) and [U
 
 **tl;dr**: Write CSS like you always did, while getting the benefits of a utility-first framework.
 
-To quote [Anthony Fu](https://antfu.me), the author of UnoCSS:
-
-> UnoCSS is an atomic-CSS engine instead of a framework. Everything is designed with flexibility and performance in mind. In UnoCSS, there are no core utilities; all functionalities are provided via presets.
->
-> By default, UnoCSS applies the default preset. Which provides a common superset of the popular utilities-first framework, including Tailwind CSS, Windi CSS, Bootstrap, Tachyons, etc.
-
-For the story behind UnoCSS, see the blog post [Reimagine Atomic CSS](https://antfu.me/posts/reimagine-atomic-css).
+UnoCSS is an atomic CSS engine without core utilities: every rule comes from a preset, and only the classes your files use end up in the CSS. The kit ships the [Wind4 preset](https://unocss.dev/presets/wind4) for Tailwind CSS 4 utilities, plus the [icons](https://unocss.dev/presets/icons) and [typography](https://unocss.dev/presets/typography) presets. For the story behind UnoCSS, see [Reimagine Atomic CSS](https://antfu.me/posts/reimagine-atomic-css) by its author, Anthony Fu.
 
 ## How It Works
 
@@ -42,7 +38,7 @@ When running `pnpm run dev`:
 
 The kit requires PHP 8.3 or later, Composer, Node.js 24 or later, and pnpm.
 
-1. Duplicate the [`.env.development.example`](./.env.development.example) as `.env`:
+1. Duplicate the [`.env.development.example`](./.env.development.example) as `.env`, which turns on Kirby's debug mode:
 
    ```bash
    cp .env.development.example .env
@@ -103,6 +99,8 @@ The breakpoints live in [`src/breakpoints.ts`](./src/breakpoints.ts) as px width
    composer start
    ```
 
+   Open `http://localhost:8000` – or your Valet domain – and `/panel` to create the first admin account.
+
 Kirby loads the assets from the Vite dev server at `localhost:5173`. When that port is taken, Vite exits instead of moving to another port, since the page would not find the assets there.
 
 ### Production
@@ -113,13 +111,15 @@ Build the frontend assets for production:
 pnpm run build
 ```
 
-If you have caching enabled, wipe the cache after each build:
+With `KIRBY_CACHE=true`, wipe the page cache after each build – cached pages link the previous build's assets, which the build deletes:
 
 ```bash
 rm -rf storage/cache/<your-website>
 ```
 
 ### Deployment
+
+Point the web server's document root at `public/`; `site/`, `storage/`, and `vendor/` stay outside it. Create the server's `.env` from [`.env.production.example`](./.env.production.example) – without a `.env` file, every request fails with `Unable to read any of the environment file(s) at [...]`.
 
 > [!TIP]
 > For Apache web servers: If the site runs in a subfolder, set `RewriteBase` in [`.htaccess`](./public/.htaccess) to that folder, or links break.
