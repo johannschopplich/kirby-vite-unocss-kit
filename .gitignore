@@ -4,7 +4,6 @@ node_modules
 .env
 
 # Kirby
-.lock
 public/media/*
 !public/media/index.html
 storage/accounts/*
