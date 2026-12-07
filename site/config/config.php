@@ -11,10 +11,6 @@ return [
         'slug' => env('KIRBY_PANEL_SLUG', 'panel')
     ],
 
-    'yaml' => [
-        'handler' => 'symfony'
-    ],
-
     'date' => [
         'handler' => 'intl'
     ],
