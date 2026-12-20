@@ -1,7 +1,7 @@
 {
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=24"
   },
@@ -16,20 +16,20 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
-    "@dekit/cli": "^0.10.3",
+    "@dekit/cli": "^0.12.0",
     "@iconify-json/carbon": "^1.2.30",
-    "@types/node": "^26.6.11",
-    "@unocss/cli": "^66.13.0",
-    "@unocss/eslint-plugin": "^66.13.0",
-    "@unocss/preset-wind4": "^66.13.0",
-    "eslint": "^10.15.0",
-    "oxfmt": "^0.81.0",
-    "postcss": "^8.5.33",
+    "@types/node": "^26.6.12",
+    "@unocss/cli": "^66.14.0",
+    "@unocss/eslint-plugin": "^66.14.0",
+    "@unocss/preset-wind4": "^66.14.0",
+    "eslint": "^10.17.0",
+    "oxfmt": "^0.83.0",
+    "postcss": "^8.5.35",
     "postcss-custom-media": "^12.0.4",
     "postcss-nesting": "^14.0.3",
     "typescript": "^6.0.3",
-    "unocss": "^66.13.0",
-    "vite": "^8.4.0",
+    "unocss": "^66.14.0",
+    "vite": "^8.4.4",
     "vite-plugin-full-reload": "^1.2.0"
   }
 }
