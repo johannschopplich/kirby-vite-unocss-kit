@@ -16,17 +16,17 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
-    "@dekit/cli": "^0.12.0",
+    "@dekit/cli": "^0.12.1",
     "@iconify-json/carbon": "^1.2.30",
     "@types/node": "^26.6.12",
     "@unocss/cli": "^66.14.0",
     "@unocss/eslint-plugin": "^66.14.0",
     "@unocss/preset-wind4": "^66.14.0",
     "eslint": "^10.17.0",
-    "oxfmt": "^0.83.0",
+    "oxfmt": "^0.84.0",
     "typescript": "^6.0.3",
     "unocss": "^66.14.0",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vite-plugin-full-reload": "^1.2.0"
   }
 }
