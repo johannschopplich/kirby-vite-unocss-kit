@@ -7,9 +7,7 @@ export default defineConfig(({ command }) => ({
   root: 'src',
   input: ['main.ts', 'styles/main.css'],
   base: command === 'build' ? '/dist/' : '/',
-  // The linked dev stylesheet resolves its root-absolute URLs against this server.
-  // A build would prefix them with `base` instead.
-  publicDir: command === 'serve' ? '../public' : false,
+  publicDir: false,
 
   build: {
     outDir: '../public/dist',
