@@ -1,5 +1,4 @@
 import type { Plugin as PostCSSPlugin } from 'postcss'
-import * as fs from 'node:fs'
 import * as path from 'node:path'
 import postcssCustomMedia from 'postcss-custom-media'
 import postcssNesting from 'postcss-nesting'
@@ -22,18 +21,16 @@ export default defineConfig(({ mode }) => {
       emptyOutDir: true,
       manifest: true,
       rollupOptions: {
-        input: path.resolve(currentDir, 'src/main.ts'),
+        input: [
+          path.resolve(currentDir, 'src/main.ts'),
+          path.resolve(currentDir, 'src/styles/main.css'),
+        ],
       },
     },
 
     css: {
       postcss: {
-        plugins: [
-          prependCustomMedia(),
-          postcssCustomMedia(),
-          postcssNesting(),
-          ...(!isProd ? [exportDevStyles()] : []),
-        ],
+        plugins: [prependCustomMedia(), postcssCustomMedia(), postcssNesting()],
       },
     },
 
@@ -58,20 +55,6 @@ function prependCustomMedia(): PostCSSPlugin {
     postcssPlugin: 'postcss-prepend-custom-media',
     Once(root) {
       root.prepend(rules.join('\n'))
-    },
-  }
-}
-
-/**
- * Prevents FOUC before Vite injects the CSS into the page.
- */
-function exportDevStyles(): PostCSSPlugin {
-  return {
-    postcssPlugin: 'postcss-vite-dev-css',
-    OnceExit(root) {
-      const outDir = path.resolve(currentDir, 'public/assets/dev')
-      fs.mkdirSync(outDir, { recursive: true })
-      fs.writeFileSync(path.resolve(outDir, 'index.css'), root.toResult().css)
     },
   }
 }
