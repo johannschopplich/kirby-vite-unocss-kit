@@ -1,9 +1,11 @@
 <?php /** @var \Kirby\Cms\Block $block */ ?>
-<blockquote>
-  <p><?= $block->text() ?></p>
+<figure>
+  <blockquote>
+    <p><?= $block->text() ?></p>
+  </blockquote>
   <?php if ($block->citation()->isNotEmpty()): ?>
-    <footer>
+    <figcaption>
       <?= $block->citation() ?>
-    </footer>
+    </figcaption>
   <?php endif ?>
-</blockquote>
+</figure>
