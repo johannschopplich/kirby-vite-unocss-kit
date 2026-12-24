@@ -6,6 +6,9 @@ import { breakpoints } from './src/breakpoints.ts'
 export default defineConfig(({ command }) => ({
   root: 'src',
   base: command === 'build' ? '/dist/' : '/',
+  // The linked dev stylesheet resolves its root-absolute URLs against this server.
+  // A build would prefix them with `base` instead.
+  publicDir: command === 'serve' ? '../public' : false,
 
   build: {
     outDir: '../public/dist',
