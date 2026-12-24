@@ -47,7 +47,7 @@ function appendCustomMedia(): Plugin {
     transform: {
       // A `?raw` or `?url` import arrives as JavaScript.
       filter: { id: { include: /\.css(?:\?|$)/, exclude: /[?&](?:raw|url)(?:&|$)/ } },
-      // Appended, since only `@charset` and `@layer` may precede an `@import`.
+      // Only `@charset` and `@layer` may precede an `@import`.
       handler: (code) => `${code}\n${rules.join('\n')}`,
     },
   }
