@@ -1,48 +1,36 @@
 import type { Plugin as PostCSSPlugin } from 'postcss'
-import * as path from 'node:path'
 import postcssCustomMedia from 'postcss-custom-media'
 import postcssNesting from 'postcss-nesting'
 import { defineConfig } from 'vite'
 import FullReload from 'vite-plugin-full-reload'
 import { breakpoints } from './src/breakpoints.ts'
 
-const currentDir = import.meta.dirname
+export default defineConfig(({ command }) => ({
+  root: 'src',
+  base: command === 'build' ? '/dist/' : '/',
 
-export default defineConfig(({ mode }) => {
-  const isProd = mode === 'production'
-
-  return {
-    root: 'src',
-    base: isProd ? '/dist/' : '/',
-
-    build: {
-      outDir: path.resolve(currentDir, 'public/dist'),
-      copyPublicDir: false,
-      emptyOutDir: true,
-      manifest: true,
-      rollupOptions: {
-        input: [
-          path.resolve(currentDir, 'src/main.ts'),
-          path.resolve(currentDir, 'src/styles/main.css'),
-        ],
-      },
+  build: {
+    outDir: '../public/dist',
+    emptyOutDir: true,
+    manifest: true,
+    rolldownOptions: {
+      input: ['/main.ts', '/styles/main.css'],
     },
+  },
 
-    css: {
-      postcss: {
-        plugins: [prependCustomMedia(), postcssCustomMedia(), postcssNesting()],
-      },
+  css: {
+    postcss: {
+      plugins: [prependCustomMedia(), postcssCustomMedia(), postcssNesting()],
     },
+  },
 
-    plugins: [FullReload('site/{snippets,templates}/**/*')],
+  plugins: [FullReload('site/{snippets,templates}/**/*')],
 
-    server: {
-      cors: true,
-      port: 5173,
-      strictPort: true,
-    },
-  }
-})
+  server: {
+    strictPort: true,
+    cors: true,
+  },
+}))
 
 function prependCustomMedia(): PostCSSPlugin {
   const rules = Object.entries(breakpoints).flatMap(([name, width]) => [
