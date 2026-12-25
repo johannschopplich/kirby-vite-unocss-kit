@@ -26,11 +26,13 @@
 
 <body data-template="<?= $page->intendedTemplate()->name() ?>">
 
-  <main class="mx-auto max-w-screen-md py-4 px-4">
-    <?= $slot ?>
+  <div class="mx-auto max-w-screen-md py-4 px-4">
+    <main>
+      <?= $slot ?>
+    </main>
 
     <?php snippet('footer') ?>
-  </main>
+  </div>
 
 </body>
 </html>
