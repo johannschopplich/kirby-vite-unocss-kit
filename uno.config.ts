@@ -28,7 +28,12 @@ export default defineConfig<Theme>({
         reset: true,
       },
     }),
-    presetIcons(),
+    presetIcons({
+      extraProperties: {
+        // Forced colors would paint the icon's background in the page color.
+        'forced-color-adjust': 'preserve-parent-color',
+      },
+    }),
     presetTypography(),
   ],
 })
